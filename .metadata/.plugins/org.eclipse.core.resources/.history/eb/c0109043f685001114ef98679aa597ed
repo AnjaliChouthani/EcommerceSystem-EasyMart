@@ -1,0 +1,5 @@
+package com.example.demo.serviceInter;
+
+public interface AuthServiceInter {
+
+}

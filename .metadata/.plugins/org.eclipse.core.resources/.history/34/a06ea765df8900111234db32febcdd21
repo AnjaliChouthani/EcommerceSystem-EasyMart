@@ -1,0 +1,55 @@
+package com.example.demo.serviceImpl;
+
+import org.apache.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.AuthRegisterDto;
+import com.example.demo.entity.Role;
+import com.example.demo.entity.Users;
+import com.example.demo.repo.UserRepo;
+import com.example.demo.serviceInter.AuthServiceInter;
+
+
+@Service
+public class AuthServiceImpl implements AuthServiceInter{
+	
+	
+	 @Autowired
+	private PasswordEncoder passwordEncoder;
+	  
+	  @Autowired
+	 private UserRepo userRepo;
+
+	@Override
+	public ResponseEntity<String> registerUser(AuthRegisterDto regDto) {
+		
+		if(regDto==null) {
+			return null;
+		}
+		
+	boolean isRegisterUser=userRepo.existByEmailIdOrMobileNumber( regDto.getEmailId().trim(),regDto.getMobileNumber().trim());
+
+	
+	if(isRegisterUser) {
+		return new ResponseEntity<String>("Already Register user with this crendential",HttpStatusCode.valueOf(HttpStatus.SC_BAD_REQUEST));
+	}
+		Users userDto=new Users();
+		
+		userDto.setEmailId(regDto.getEmailId().trim());
+		userDto.setName(regDto.getName().trim());
+		userDto.setAddress(regDto.getAddress().trim());
+		userDto.setPassword(passwordEncoder.encode(regDto.getPassword()));
+		userDto.setMobileNumber(regDto.getMobileNumber());
+		userDto.setRole(Role.CUSTOMER);
+		
+		
+	Users savedUser=userRepo.save(userDto);
+	return new ResponseEntity<String>("Register User !!!", HttpStatusCode.valueOf(HttpStatus.SC_CREATED));
+	}
+
+}

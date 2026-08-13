@@ -1,0 +1,18 @@
+package com.example.demo.serviceImpl;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.AuthRegisterDto;
+import com.example.demo.serviceInter.AuthServiceInter;
+
+
+@Service
+public class AuthServiceImpl implements AuthServiceInter{
+
+	@Override
+	public ResponseEntity<String> registerUser(AuthRegisterDto regDto) {
+	return null;
+	}
+
+}

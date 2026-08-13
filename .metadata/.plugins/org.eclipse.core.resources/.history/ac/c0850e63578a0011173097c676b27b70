@@ -1,0 +1,12 @@
+package com.example.demo.serviceInter;
+
+import org.springframework.http.ResponseEntity;
+
+import com.example.demo.dto.AuthRegisterDto;
+
+public interface AuthServiceInter {
+	
+	
+	public ResponseEntity<String>registerUser(AuthRegisterDto regDto);
+
+}
